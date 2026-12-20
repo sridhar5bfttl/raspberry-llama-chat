@@ -1,0 +1,14 @@
+services:
+  raspberry-llama-chat:
+    build: .
+    container_name: raspberry-llama-chat
+    ports:
+      - "8501:8501"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+    environment:
+      LLM_ENDPOINT: ${LLM_ENDPOINT:-http://host.docker.internal:8088/v1}
+      LLM_MODEL: ${LLM_MODEL:-models/smollm2-135m-q4_k_m.gguf}
+    restart: unless-stopped
